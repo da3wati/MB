@@ -2011,6 +2011,163 @@ body{
 
 }
 
+
+/* =========================================================
+   RSVP / CONFIRMATION DE PRÉSENCE
+   ========================================================= */
+
+.rsvp-section{
+    width:min(700px,94%);
+    margin:55px auto 45px;
+    padding:45px 24px;
+    text-align:center;
+    border-radius:26px;
+    background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.10));
+    border:1px solid rgba(255,255,255,.70);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 20px 55px rgba(50,10,20,.12),inset 0 1px 0 rgba(255,255,255,.75);
+    position:relative;
+    overflow:hidden;
+}
+
+.rsvp-section::before{
+    content:"";
+    position:absolute;
+    inset:11px;
+    border:1px solid rgba(201,167,101,.52);
+    border-radius:18px;
+    pointer-events:none;
+}
+
+.rsvp-form{
+    position:relative;
+    z-index:2;
+    width:min(520px,100%);
+    margin:30px auto 0;
+    direction:ltr;
+}
+
+.rsvp-field{
+    margin-bottom:18px;
+    text-align:left;
+}
+
+.rsvp-label{
+    display:block;
+    margin-bottom:8px;
+    font-family:"Montserrat",sans-serif;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:#66545a;
+}
+
+.rsvp-input,
+.rsvp-textarea{
+    width:100%;
+    border:1px solid rgba(201,167,101,.60);
+    border-radius:13px;
+    background:rgba(255,255,255,.48);
+    color:#302629;
+    outline:none;
+    font-family:"Montserrat",sans-serif;
+    font-size:13px;
+    padding:13px 15px;
+}
+
+.rsvp-input:focus,
+.rsvp-textarea:focus{
+    border-color:#c9a765;
+    box-shadow:0 0 0 3px rgba(201,167,101,.12);
+}
+
+.rsvp-textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.rsvp-choice{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.rsvp-choice label{
+    position:relative;
+    cursor:pointer;
+}
+
+.rsvp-choice input{
+    position:absolute;
+    opacity:0;
+}
+
+.rsvp-choice span{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:10px;
+    border:1px solid rgba(201,167,101,.58);
+    border-radius:13px;
+    background:rgba(255,255,255,.32);
+    color:#5f5156;
+    font-family:"Montserrat",sans-serif;
+    font-size:11px;
+    transition:.3s ease;
+}
+
+.rsvp-choice input:checked + span{
+    background:#64152a;
+    border-color:#64152a;
+    color:white;
+}
+
+.rsvp-button{
+    width:100%;
+    margin-top:5px;
+    padding:15px 25px;
+    border:0;
+    border-radius:30px;
+    background:#64152a;
+    color:white;
+    font-family:"Montserrat",sans-serif;
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.rsvp-button:hover{
+    background:#3d0b19;
+    transform:translateY(-2px);
+}
+
+.rsvp-button:disabled{
+    opacity:.65;
+    cursor:wait;
+}
+
+.rsvp-status{
+    min-height:24px;
+    margin-top:14px;
+    font-family:"Cormorant Garamond",serif;
+    font-size:19px;
+    color:#64152a;
+}
+
+@media(max-width:650px){
+    .rsvp-section{
+        width:97%;
+        padding:36px 17px;
+        margin-top:40px;
+    }
+
+    .rsvp-choice{
+        grid-template-columns:1fr;
+    }
+}
+
 </style>
 
 </head>
@@ -2621,6 +2778,105 @@ body{
      FOOTER
 ===================================================== -->
 
+
+<!-- =====================================================
+     RSVP / CONFIRMATION DE PRÉSENCE
+     ===================================================== -->
+
+<section class="rsvp-section">
+
+    <div class="ornament">
+        <span></span>
+        <i></i>
+        <span></span>
+    </div>
+
+    <div class="section-title-ar">
+        تأكيد الحضور
+    </div>
+
+    <div class="section-title-fr">
+        Confirmation de présence
+    </div>
+
+    <form class="rsvp-form" id="rsvpForm">
+
+        <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvpName">
+                VOTRE NOM
+            </label>
+
+            <input
+                class="rsvp-input"
+                id="rsvpName"
+                type="text"
+                placeholder="Entrez votre nom"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <div class="rsvp-field">
+            <span class="rsvp-label">
+                SEREZ-VOUS PRÉSENT(E) ?
+            </span>
+
+            <div class="rsvp-choice">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="presence"
+                        value="Oui"
+                        required
+                    >
+                    <span>Oui, avec plaisir</span>
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="presence"
+                        value="Non"
+                        required
+                    >
+                    <span>Non, malheureusement</span>
+                </label>
+
+            </div>
+        </div>
+
+        <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvpMessage">
+                VOTRE MESSAGE
+            </label>
+
+            <textarea
+                class="rsvp-textarea"
+                id="rsvpMessage"
+                placeholder="Écrivez un petit message pour les mariés..."
+            ></textarea>
+        </div>
+
+        <button
+            class="rsvp-button"
+            id="rsvpSubmit"
+            type="submit"
+        >
+            CONFIRMER MA PRÉSENCE
+        </button>
+
+        <div
+            class="rsvp-status"
+            id="rsvpStatus"
+            aria-live="polite"
+        ></div>
+
+    </form>
+
+</section>
+
+
 <footer class="footer">
 
 <div class="footer-monogram">
@@ -2939,6 +3195,71 @@ document.body.style.overflow = "hidden";
 introVideo.play()
 
     .catch(function(){});
+
+
+
+
+/* =========================================================
+   RSVP / GOOGLE SHEETS
+   ========================================================= */
+
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpSubmit = document.getElementById("rsvpSubmit");
+const rsvpStatus = document.getElementById("rsvpStatus");
+
+const GOOGLE_SHEETS_URL =
+    "https://script.google.com/macros/s/AKfycbw_wgn6EkB9O_u_c6ikqO_9DszcpqVpzBwjfjyvZlTF5edjnaHqH6imhQCqMiKkLNXc/exec";
+
+rsvpForm.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const nom =
+        document.getElementById("rsvpName").value.trim();
+
+    const presenceInput =
+        document.querySelector('input[name="presence"]:checked');
+
+    const message =
+        document.getElementById("rsvpMessage").value.trim();
+
+    if(!nom || !presenceInput){
+        rsvpStatus.textContent =
+            "Veuillez remplir les informations nécessaires.";
+        return;
+    }
+
+    rsvpSubmit.disabled = true;
+    rsvpSubmit.textContent = "ENVOI EN COURS…";
+    rsvpStatus.textContent = "";
+
+    fetch(GOOGLE_SHEETS_URL, {
+        method:"POST",
+        headers:{
+            "Content-Type":"text/plain;charset=utf-8"
+        },
+        body:JSON.stringify({
+            nom:nom,
+            presence:presenceInput.value,
+            message:message
+        })
+    })
+    .then(function(){
+        rsvpStatus.textContent =
+            "Merci pour votre réponse 🤍";
+
+        rsvpForm.reset();
+        rsvpSubmit.textContent = "RÉPONSE ENREGISTRÉE";
+    })
+    .catch(function(){
+        rsvpStatus.textContent =
+            "Une erreur est survenue. Veuillez réessayer.";
+
+        rsvpSubmit.disabled = false;
+        rsvpSubmit.textContent = "CONFIRMER MA PRÉSENCE";
+    });
+
+});
 
 </script>
 
